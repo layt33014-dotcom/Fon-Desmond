@@ -1,0 +1,6 @@
+{
+  "name": "ClipCraft",
+  "description": "AI video generator with Cartoon, Realistic, Anime, and Cinematic styles, custom lengths and aspect ratios, voiceover narration, MP4 export, local history, and Google Sign-In or Guest mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

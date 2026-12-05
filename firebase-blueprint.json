@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "Metadata for an AI-generated video clip created by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the video creator."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User text prompt describing the video idea."
+        },
+        "title": {
+          "type": "string",
+          "description": "Generated short title for the video."
+        },
+        "style": {
+          "type": "string",
+          "enum": ["CARTOON", "REALISTIC", "ANIME", "CINEMATIC"],
+          "description": "Visual style preset selected by the user."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "enum": [5, 10, 15],
+          "description": "Duration of the generated video in seconds."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["RATIO_16_9", "RATIO_9_16", "RATIO_1_1"],
+          "description": "Aspect ratio preset for YouTube, TikTok/Reels, or Instagram."
+        },
+        "narrationScript": {
+          "type": "string",
+          "description": "Full voiceover narration script generated for the video."
+        },
+        "sceneCount": {
+          "type": "integer",
+          "description": "Number of scenes in the storyboard."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "prompt",
+        "title",
+        "style",
+        "durationSeconds",
+        "aspectRatio",
+        "narrationScript",
+        "sceneCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/videos/{videoId}": {
+      "schema": {
+        "$ref": "#/entities/VideoProject"
+      },
+      "description": "User-scoped collection of AI-generated video metadata synced for signed-in users."
+    }
+  }
+}
